@@ -44,6 +44,10 @@ class JwPagination extends React.Component {
                     textAlign: 'center'
                 },
                 a: {
+                    background: 'none',
+                    border: 0,
+                    color: 'inherit',
+                    font: 'inherit',
                     cursor: 'pointer',
                     padding: '6px 12px',
                     display: 'block',
@@ -106,21 +110,21 @@ class JwPagination extends React.Component {
         return (
             <ul className="pagination" style={styles.ul}>
                 <li className={`page-item first ${pager.currentPage === 1 ? 'disabled' : ''}`} style={styles.li}>
-                    <a className="page-link" onClick={() => this.setPage(1)} style={styles.a}>{labels.first}</a>
+                    <button type="button" className="page-link" disabled={pager.currentPage === 1} onClick={() => this.setPage(1)} style={styles.a}>{labels.first}</button>
                 </li>
                 <li className={`page-item previous ${pager.currentPage === 1 ? 'disabled' : ''}`} style={styles.li}>
-                    <a className="page-link" onClick={() => this.setPage(pager.currentPage - 1)} style={styles.a}>{labels.previous}</a>
+                    <button type="button" className="page-link" disabled={pager.currentPage === 1} onClick={() => this.setPage(pager.currentPage - 1)} style={styles.a}>{labels.previous}</button>
                 </li>
                 {pager.pages.map((page, index) =>
                     <li key={index} className={`page-item page-number ${pager.currentPage === page ? 'active' : ''}`} style={styles.li}>
-                        <a className="page-link" onClick={() => this.setPage(page)} style={styles.a}>{page}</a>
+                        <button type="button" className="page-link" aria-current={pager.currentPage === page ? 'page' : undefined} onClick={() => this.setPage(page)} style={styles.a}>{page}</button>
                     </li>
                 )}
                 <li className={`page-item next ${pager.currentPage === pager.totalPages ? 'disabled' : ''}`} style={styles.li}>
-                    <a className="page-link" onClick={() => this.setPage(pager.currentPage + 1)} style={styles.a}>{labels.next}</a>
+                    <button type="button" className="page-link" disabled={pager.currentPage === pager.totalPages} onClick={() => this.setPage(pager.currentPage + 1)} style={styles.a}>{labels.next}</button>
                 </li>
                 <li className={`page-item last ${pager.currentPage === pager.totalPages ? 'disabled' : ''}`} style={styles.li}>
-                    <a className="page-link" onClick={() => this.setPage(pager.totalPages)} style={styles.a}>{labels.last}</a>
+                    <button type="button" className="page-link" disabled={pager.currentPage === pager.totalPages} onClick={() => this.setPage(pager.totalPages)} style={styles.a}>{labels.last}</button>
                 </li>
             </ul>
         );
